@@ -15,6 +15,10 @@ no citation_pdf_url (a light copy may be added later as works/<concept>/<name>-l
 Usage: make_works.py CONCEPTS.txt OUT [--only N]     Prints one line per work and FINAL ok only if every work got a page.
 """
 import html, json, os, re, sys, time, urllib.request
+import socket
+# 28 Dec: this machine's IPv6 route to Zenodo times out (40 s a request before IPv4 answers in 10 s): use IPv4 only
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda host, port, family=0, *a, **k: _gai(host, port, socket.AF_INET, *a, **k)
 
 API = 'https://zenodo.org/api/records/%s/versions/latest'
 SITE = 'https://dictospheres.com'
@@ -23,7 +27,7 @@ UA = {'User-Agent': 'dictospheres-works-builder/1.0'}
 ORCID = '0009-0001-2620-2036'
 
 
-def get(url, binary=False, tries=4):
+def get(url, binary=False, tries=8):
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
@@ -32,7 +36,7 @@ def get(url, binary=False, tries=4):
         except Exception as e:
             if k == tries - 1:
                 raise
-            time.sleep(5 * (k + 1))
+            time.sleep(10 * (k + 1))   # 28 Dec: Zenodo 504s last minutes
 
 
 ALLOWED = {'p', 'i', 'em', 'b', 'strong', 'sub', 'sup', 'br', 'ul', 'ol', 'li'}
@@ -118,6 +122,8 @@ def page(w):
 """
 
 
+SHORT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'short_titles.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'short_titles.json')) else {}
+
 def main():
     src, out = sys.argv[1], sys.argv[2]
     only = int(sys.argv[sys.argv.index('--only') + 1]) if '--only' in sys.argv else None
@@ -155,6 +161,8 @@ def main():
                      abstract=clean(m.get('description')), keywords=m.get('keywords') or [], pdf=pdf, type=typ,
                      lang=(m.get('language') or 'en')[:2] if (m.get('language') or 'en') not in ('eng',) else 'en',
                      license=lic.get('id', '').upper() if isinstance(lic, dict) else str(lic))
+            # DICTO 28 Dec: practical titles on Scholar (short_titles.json, keyed by DOI); the long Zenodo title stays until each next version
+            if w['doi'] in SHORT: w['title'] = SHORT[w['doi']]
             if not w['abstract'] or len(plain(w['abstract'])) < 20:
                 with lock: bad.append((cid, 'no abstract'))
                 print('BAD', cid, 'no abstract'); return
