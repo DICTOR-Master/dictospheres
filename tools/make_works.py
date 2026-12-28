@@ -124,14 +124,17 @@ def main():
     ids = [l.split('#')[0].strip() for l in open(src)]
     ids = [i for i in ids if i][:only]
     works, bad = [], []
-    for cid in ids:
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    lock = threading.Lock()
+    def one(cid):
         try:
             r = get(API % cid)
             m = r['metadata']
             rt = (m.get('resource_type') or {})
             typ = rt.get('subtype') or rt.get('type') or 'publication'
             if rt.get('type') not in (None, 'publication'):
-                print('SKIP', cid, 'type', rt.get('type')); continue
+                print('SKIP', cid, 'type', rt.get('type')); return
             files = r.get('files') or []
             pdfs = [f for f in files if f['key'].lower().endswith('.pdf')]
             d = os.path.join(out, 'works', cid); os.makedirs(d, exist_ok=True)
@@ -153,13 +156,16 @@ def main():
                      lang=(m.get('language') or 'en')[:2] if (m.get('language') or 'en') not in ('eng',) else 'en',
                      license=lic.get('id', '').upper() if isinstance(lic, dict) else str(lic))
             if not w['abstract'] or len(plain(w['abstract'])) < 20:
-                bad.append((cid, 'no abstract')); print('BAD', cid, 'no abstract'); continue
+                with lock: bad.append((cid, 'no abstract'))
+                print('BAD', cid, 'no abstract'); return
             open(os.path.join(d, 'index.html'), 'w').write(page(w))
-            works.append(w)
+            with lock: works.append(w)
             print('OK', cid, w['date'], 'pdf' if pdf else 'NO-PDF(%s)' % ('large' if pdfs else 'none'), w['title'][:70])
         except Exception as e:
-            bad.append((cid, repr(e)[:120])); print('BAD', cid, repr(e)[:120])
-        time.sleep(1)
+            with lock: bad.append((cid, repr(e)[:120]))
+            print('BAD', cid, repr(e)[:120])
+    with ThreadPoolExecutor(6) as ex:
+        list(ex.map(one, ids))
     works.sort(key=lambda w: w['date'], reverse=True)
     items = '\n'.join('<li><a href="%s/">%s</a> <span class="meta">· %s</span></li>' % (w['concept'], esc(w['title']), esc(w['date']))
                       for w in works)
