@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Dehn–Hadwiger invariant in four dimensions · DICTO</title>
+<meta name="description" content="Two solids are scissors congruent when one can be cut into finitely many pieces that, moved rigidly, fill the other. In 1901 Dehn showed that volume does not decide this in space: the sum over the edges of length ⊗ dihedral angle, with angles counted modulo rational multiples of π, cannot be changed">
+<meta name="author" content="DICTO">
+<link rel="canonical" href="https://dictospheres.com/works/24393967/">
+<link rel="icon" href="../../favicon.png">
+<meta name="citation_title" content="The Dehn–Hadwiger invariant in four dimensions">
+<meta name="citation_author" content="DICTO">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0001-2620-2036">
+<meta name="citation_publication_date" content="2026/11/20">
+<meta name="citation_online_date" content="2026/11/20">
+<meta name="citation_doi" content="10.5281/zenodo.24491332">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://dictospheres.com/works/24393967/">
+<meta name="citation_pdf_url" content="https://dictospheres.com/works/24393967/dicto-116-dehn-hadwiger-4d.pdf">
+<meta name="citation_keywords" content="DICTO">
+<meta name="citation_keywords" content="Dehn invariant">
+<meta name="citation_keywords" content="Dehn–Hadwiger invariant">
+<meta name="citation_keywords" content="scissors congruence">
+<meta name="citation_keywords" content="600-cell">
+<meta name="citation_keywords" content="5-cell">
+<meta name="citation_keywords" content="regular polytopes">
+<meta name="citation_keywords" content="Lean 4">
+<meta name="citation_keywords" content="Mathlib">
+<meta name="citation_keywords" content="Coxeter compound">
+<style>:root{--bg:#0a0b10;--text:#eef0f6;--muted:#9aa0b4;--gold:#e8c25a;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px} .logo{width:64px;height:64px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 6px;color:var(--gold)} h2{color:var(--gold);font-size:22px;margin:28px 0 6px}
+.meta{color:var(--muted);font-size:15px} a{color:var(--gold)}
+.home{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;margin:4px 0 10px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);text-decoration:none}
+.btn{display:inline-block;margin:6px 8px 6px 0;padding:8px 14px;border-radius:18px;border:1px solid var(--gold);text-decoration:none}
+li{margin:6px 0}</style></head><body><main>
+<a class="home" href="../">← all works</a> <a class="home" href="../../">dictospheres.com</a><br>
+<img class="logo" src="../../dicto-logo.png?v=2" alt="DICTO">
+<h1>The Dehn–Hadwiger invariant in four dimensions</h1>
+<p class="meta">DICTO · <a href="https://orcid.org/0009-0001-2620-2036">ORCID 0009-0001-2620-2036</a> · Paper · version 5 · 2026-11-20 · licence CC-BY-SA-4.0</p>
+<p><a class="btn" href="dicto-116-dehn-hadwiger-4d.pdf">PDF (version 5)</a><a class="btn" href="https://doi.org/10.5281/zenodo.24491332">DOI 10.5281/zenodo.24491332</a></p>
+<h2>Abstract</h2>
+<p>Two solids are scissors congruent when one can be cut into finitely many pieces that, moved rigidly, fill the other. In 1901 Dehn showed that volume does not decide this in space: the sum over the edges of length ⊗ dihedral angle, with angles counted modulo rational multiples of π, cannot be changed by cutting [1]. Hadwiger carried the invariant to every dimension in 1954: in ℝ<sup>n</sup> the faces of dimension n − 2 take the place of the edges [3]. We prove this invariant in Lean 4 with Mathlib, read from the solid as a set, and compute it for the six regular polytopes of four-dimensional space. <b>Main theorem</b> (Theorem 1, Lean): scissors-congruent convex polytopes have the same Dehn–Hadwiger invariant, in every finite dimension, and so do finite unions of them; in ℝ⁴ the tesseract, the 16-cell, the 24-cell and the 120-cell have invariant zero, the 5-cell has A<sub>5</sub> ⊗ arccos(1/4) and the 600-cell A<sub>600</sub> ⊗ (4π/3 − arccos(1/4)), both nonzero; hence no similar copy of the 5-cell or of the 600-cell is scissors congruent to a similar copy of any of the other four, nor to a similar copy of the other. The 600-cell's dihedral angle is 4π/3 minus the 5-cell's, so their invariants have opposite signs. <b>Theorem 2</b> (exact) follows: one 600-cell and n regular 5-cells, of edges a and b, have total invariant zero exactly when n b² = 120 a², so 120 5-cells of the same edge balance one 600-cell. They fit on it as caps: the 120 facets of one orbit of left multiplication by the 600-cell's own quaternion group take every edge once, the caps' tips form a larger 600-cell of radius √2 times the circumradius, and the capped solid is star-shaped, chiral and never convex. By Jessen's theorem it is scissors congruent to a 4-cube of edge 5<sup>3/8</sup>√φ a ≈ 2.32599 a (existence only). The mathematics of Theorem 1 is classical; what is claimed is its machine-checked proof. By their centres the five cap sets are one state of Coxeter's compound of ten 600-cells in the 120-cell, the five cosets of the binary tetrahedral group in 2I, and the caps lie on the 600-cell's own mirrors (§6). The relation of Theorem 2 and its cap set were not found in the sources checked.</p><p>Computation, proofs, verification and drafting with Claude (Anthropic).</p>
+<p class="meta">All versions: <a href="https://doi.org/10.5281/zenodo.24393967">10.5281/zenodo.24393967</a></p>
+</main></body></html>
