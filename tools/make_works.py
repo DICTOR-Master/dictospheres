@@ -140,6 +140,21 @@ def page(w):
 
 SHORT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'short_titles.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'short_titles.json')) else {}
 
+def listed(out):
+    """Every work page on disk, newest first: the list and the sitemap are always built from all pages, so a run for one or a few
+    works cannot shorten them (1 Jan 2027: a rebuild of #143 alone had left a list of one)."""
+    ws = []
+    base = os.path.join(out, 'works')
+    for c in os.listdir(base):
+        p = os.path.join(base, c, 'index.html')
+        if not (c.isdigit() and os.path.exists(p)):
+            continue
+        s = open(p, encoding='utf-8').read()
+        g = lambda k: html.unescape(re.search('<meta name="%s" content="([^"]*)"' % k, s).group(1))
+        ws.append(dict(concept=c, title=g('citation_title'), date=g('citation_publication_date').replace('/', '-'), pdf='citation_pdf_url' in s))
+    return sorted(ws, key=lambda w: (w['date'], w['concept']), reverse=True)
+
+
 def main():
     src, out = sys.argv[1], sys.argv[2]
     only = int(sys.argv[sys.argv.index('--only') + 1]) if '--only' in sys.argv else None
@@ -190,7 +205,8 @@ def main():
             print('BAD', cid, repr(e)[:120])
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(one, ids))
-    works.sort(key=lambda w: w['date'], reverse=True)
+    built = len(works)
+    works = listed(out)
     items = '\n'.join('<li><a href="%s/">%s</a> <span class="meta">· %s</span></li>' % (w['concept'], esc(w['title']), esc(w['date']))
                       for w in works)
     open(os.path.join(out, 'works', 'index.html'), 'w').write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -214,10 +230,11 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         '  <url><loc>%s/works/</loc></url>\n%s\n</urlset>\n' % (SITE, sm))
     npdf = sum(1 for w in works if w['pdf'])
+    print('BUILT %d now' % built)
     print('SUMMARY works %d (with PDF %d, without %d), failed %d' % (len(works), npdf, len(works) - npdf, len(bad)))
     for b in bad:
         print('  FAILED', *b)
-    print('FINAL ok' if works and not bad else 'FINAL FAIL')
+    print('FINAL ok' if built and not bad else 'FINAL FAIL')
 
 
 if __name__ == '__main__':
