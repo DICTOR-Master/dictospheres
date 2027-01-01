@@ -127,3 +127,27 @@
 23737639 # two-tiles
 23690856 # white-queen-600
 23848832 # window-law
+23284106 # #8 The Euclid–Kepler–Pacioli Cell
+23284213 # #14 The DICTO-Star
+23284281 # #13 The DICTO Dodeca-13
+23310541 # #22 The Chain of Karma
+23310833 # #23 Spheres of Dharma
+23311353 # #24 The Bodhi Seed
+23332821 # #25 DICTO Spheroid-13 RD
+23333183 # #26 DICTO ATOM-13×13
+23345502 # #27 Capturing the In-betweens
+23351291 # #19 AXE, CLEO and FUJI
+23357896 # #20 The FUJI Family
+23360857 # #28 The DICTO Hecatodihedron
+23376317 # #17 Kagome Hulls
+23376320 # #18 The DICTO Hexa
+23378070 # #29 Theaetetus
+23396361 # #30 A Fibonacci Spine
+23405029 # #32 Inverted Shells: The Spheres of Dharma Turned Inside Out
+23407106 # #33 Double Vision – Both Cycles in One Space
+23413184 # #34 Progenitors
+23429911 # #35 Vajrayana
+23430864 # #35a The DICTO Metaxyhexecontahedron
+23430866 # #35b The DICTO Palintriacontahedron
+23430868 # #34a The DICTO Hecatogdoecontahedron
+23430870 # #31a The DICTO OCD Stella
