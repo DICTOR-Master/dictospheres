@@ -77,6 +77,20 @@ h1{font-size:30px;line-height:1.2;margin:8px 0 6px;color:var(--gold)} h2{color:v
 li{margin:6px 0}"""
 
 
+
+def palomar_links(home):
+    """Zenodo concept id -> Palomar link (already HTML-escaped), read from the cards of the home page (1 Jan 2027)."""
+    out = {}
+    for line in open(home, encoding='utf-8') if os.path.exists(home) else []:
+        c = re.search(r'class="doi-badge" href="https://doi\.org/10\.5281/zenodo\.(\d+)"', line)
+        p = re.search(r'href="(https://palomar-registry\.org/entry\?[^"]+)"', line)
+        if c and p:
+            out[c.group(1)] = p.group(1)
+    return out
+
+
+PALOMAR = palomar_links(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html'))
+
 def page(w):
     t = esc(w['title'])
     tags = ['<meta name="citation_title" content="%s">' % t,
@@ -102,6 +116,8 @@ def page(w):
     if w['pdf']:
         links += '<a class="btn" href="%s">PDF (version %s)</a>' % (esc(w['pdf']), esc(w['version']))
     links += '<a class="btn" href="https://doi.org/%s">DOI %s</a>' % (esc(w['doi']), esc(w['doi']))
+    if w['concept'] in PALOMAR:
+        links += '<a class="btn" href="%s">Lean on Palomar</a>' % PALOMAR[w['concept']]
     return f"""<!doctype html><html lang="{esc(w['lang'])}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t} · DICTO</title>
 <meta name="description" content="{esc(desc)}">
